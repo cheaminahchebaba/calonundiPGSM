@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemilihan AJK PGSM</title>
+<meta name="description" content="Sistem pencalonan dan pengundian AJK Persatuan Guru STEM Malaysia (PGSM)">
+<link rel="icon" href="logo-pgsm.jpg">
+<style>
+  html,body{margin:0;height:100%;background:#f5f6fa;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  .ganti{display:none;max-width:520px;margin:60px auto;padding:24px;text-align:center;background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(20,20,60,.08)}
+  .ganti img{height:80px}
+  .ganti a{display:inline-block;margin-top:14px;background:#1c1aa3;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
+</style>
+</head>
+<body>
+<!--
+  Tukar WEB_APP_URL di bawah kepada pautan Web App Google Apps Script anda
+  (Deploy > Manage deployments > Web app URL, berakhir dengan /exec).
+-->
+<script>
+  var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw6Qu-U7jH_9D8LWZZTJa7rPv33cBi2IPSU4pNkOGMP1UmCFapSh8Fbm-Koa2w-HIdR/exec';
+
+  // Panel admin: buka laman ini dengan ?page=admin
+  var url = WEB_APP_URL + (location.search || '');
+  if (WEB_APP_URL.indexOf('https://script.google.com/') === 0) {
+    var f = document.createElement('iframe');
+    f.src = url;
+    f.title = 'Pemilihan AJK PGSM';
+    f.allow = 'clipboard-write';
+    document.body.appendChild(f);
+  }
+</script>
+<div class="ganti" id="ganti">
+  <img src="logo-pgsm.jpg" alt="Logo Persatuan Guru STEM Malaysia">
+  <h2>Pemilihan AJK PGSM</h2>
+  <p id="teks">Jika halaman tidak dipaparkan, sila buka sistem melalui pautan di bawah.</p>
+  <a id="pautan" href="#">Buka sistem pemilihan</a>
+</div>
+<script>
+  // Papar pautan alternatif jika pautan Web App belum ditetapkan
+  document.getElementById('pautan').href = url;
+  if (WEB_APP_URL.indexOf('https://script.google.com/') !== 0) {
+    document.getElementById('ganti').style.display = 'block';
+    document.getElementById('teks').textContent = 'Pautan Web App belum ditetapkan dalam fail index.html.';
+  }
+</script>
+</body>
+</html>
