@@ -19,7 +19,7 @@ GitHub Pages hanya memaparkan halaman. Semua data disimpan dalam Google Sheet PG
 
 ## Fungsi
 
-Laman utama ada tiga pilihan:
+Laman utama ada tiga pilihan, serta carian No. Ahli menggunakan nama atau sebahagian nama:
 
 1. **Pencalonan:** ahli masuk dengan No. Ahli, isi maklumat pencalon dan calon.
 2. **Pengundian:** ahli mengundi sekali sahaja. Undian rahsia: sistem hanya merekod siapa yang sudah mengundi, bukan pilihannya.
@@ -32,6 +32,8 @@ Jawatan yang dipertandingkan:
 - Ketua, Setiausaha dan Bendahari PGSM bagi setiap negeri
 
 Panel admin: tambah `?page=admin` pada pautan laman.
+
+Dashboard keputusan live: tambah `?page=dashboard` pada pautan laman, atau klik butang dalam panel admin. Perlu kata laluan admin, kecuali `PAPAR_LIVE_AWAM` = `YA`. Data dikemas kini setiap 30 saat.
 
 ## Pemasangan
 
@@ -64,6 +66,7 @@ Selepas mengubah kod Apps Script, pilih **Deploy → Manage deployments → Edit
 | `SEMAK_KOD` | `YA` = ahli perlu masukkan Kod Pengesahan (lajur D tab Ahli) selain No. Ahli |
 | `MIN_PENCALONAN` | Bilangan pencalonan minimum supaya nama layak ke kertas undi |
 | `PAPAR_KEPUTUSAN_AWAM` | `YA` = keputusan dipaparkan kepada umum selepas pengundian tamat |
+| `PAPAR_LIVE_AWAM` | `YA` = dashboard keputusan live boleh dibuka oleh sesiapa tanpa kata laluan |
 
 ## Keselamatan
 
