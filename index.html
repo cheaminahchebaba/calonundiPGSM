@@ -15,10 +15,14 @@
 </style>
 </head>
 <body>
+<!--
+  Tukar WEB_APP_URL di bawah kepada pautan Web App Google Apps Script anda
+  (Deploy > Manage deployments > Web app URL, berakhir dengan /exec).
+-->
 <script>
   var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw6Qu-U7jH_9D8LWZZTJa7rPv33cBi2IPSU4pNkOGMP1UmCFapSh8Fbm-Koa2w-HIdR/exec';
 
-  // Panel admin: ?page=admin   Dashboard: ?page=dashboard
+  // Panel admin: buka laman ini dengan ?page=admin
   var url = WEB_APP_URL + (location.search || '');
   if (WEB_APP_URL.indexOf('https://script.google.com/') === 0) {
     var f = document.createElement('iframe');
@@ -35,6 +39,7 @@
   <a id="pautan" href="#">Buka sistem pemilihan</a>
 </div>
 <script>
+  // Papar pautan alternatif jika pautan Web App belum ditetapkan
   document.getElementById('pautan').href = url;
   if (WEB_APP_URL.indexOf('https://script.google.com/') !== 0) {
     document.getElementById('ganti').style.display = 'block';
